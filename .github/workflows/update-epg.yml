@@ -1,0 +1,45 @@
+name: Update EPG
+
+on:
+  schedule:
+    # Twice a day (UTC). epgshare01 rebuilds its files late morning UTC.
+    - cron: "17 13 * * *"
+    - cron: "17 1 * * *"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  push:
+    paths:
+      - channels.txt
+      - filter_epg.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-epg
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build trimmed guide
+        run: python filter_epg.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add locals.xml locals.xml.gz
+          if git diff --cached --quiet; then
+            echo "Guide unchanged."
+          else
+            git commit -m "Update guide $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
