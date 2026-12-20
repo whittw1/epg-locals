@@ -1,0 +1,14 @@
+# Stations to keep from the epgshare01 US locals guide.
+# One guide ID per line. Lines starting with # are ignored.
+# Full ID list: https://epgshare01.online/epgshare01/epg_ripper_US_LOCALS1.txt
+
+WSB-DT.us_locals1      # ABC - Atlanta
+WMAR-DT.us_locals1     # ABC - Baltimore
+KABC-DT.us_locals1     # ABC - Los Angeles
+WBZ-DT.us_locals1      # CBS - Boston
+WFOR-DT.us_locals1     # CBS - Miami
+WBFF-DT.us_locals1     # FOX - Baltimore
+WJBK-DT.us_locals1     # FOX - Detroit
+KMSP-DT.us_locals1     # FOX - Minneapolis
+WBAL-DT.us_locals1     # NBC - Baltimore
+WVTM-DT.us_locals1     # NBC - Birmingham
