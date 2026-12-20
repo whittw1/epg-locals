@@ -96,7 +96,9 @@ def main():
             sys.exit("No listings found for any station; keeping the previous guide.")
 
         shutil.copyfile(tmp_xml, OUT_XML)
-        with open(tmp_xml, "rb") as f_in, gzip.open(OUT_GZ, "wb", mtime=0) as f_out:
+        with open(tmp_xml, "rb") as f_in, open(OUT_GZ, "wb") as raw, gzip.GzipFile(
+            filename="", mode="wb", fileobj=raw, mtime=0
+        ) as f_out:
             shutil.copyfileobj(f_in, f_out)
 
     print(
