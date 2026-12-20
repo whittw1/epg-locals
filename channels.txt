@@ -6,6 +6,7 @@ WSB-DT.us_locals1      # ABC - Atlanta
 WMAR-DT.us_locals1     # ABC - Baltimore
 KABC-DT.us_locals1     # ABC - Los Angeles
 WBZ-DT.us_locals1      # CBS - Boston
+KCNC-DT.us_locals1     # CBS - Denver
 WFOR-DT.us_locals1     # CBS - Miami
 WBFF-DT.us_locals1     # FOX - Baltimore
 WJBK-DT.us_locals1     # FOX - Detroit
