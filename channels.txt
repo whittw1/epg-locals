@@ -25,3 +25,4 @@ MLB.Network.HD.us2           # MLB Network
 NFL.Network.HD.us2           # NFL Network
 NHL.Network.HD.us2           # NHL Network
 SEC.Network.HD.us2           # SEC Network
+TNT.HD.us2                   # TNT
